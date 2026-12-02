@@ -115,8 +115,16 @@
           [a * b + a, a * b - a, a * b + b, a * b - b, a * b + 1, a * b - 1, a * b + 10],
           a + " × " + b + " = " + (a * b) + " — pense à la table de " + a + " !"
         ));
+      } else if (type === "multiplications") {
+        var m = randInt(12, 987), n = randInt(2, 9), p = m * n;
+        qs.push(questionCalcul(
+          "Combien font " + m + " × " + n + " ?",
+          p,
+          [p + m, p - m, p + n, p - n, p + 10, p - 10, p + m * 10],
+          m + " × " + n + " = " + p + " — pose la multiplication !"
+        ));
       } else if (type === "additions") {
-        var c = randInt(50, 500), d = randInt(50, 499);
+        var c = randInt(120, 4999), d = randInt(120, 4999);
         qs.push(questionCalcul(
           "Combien font " + c + " + " + d + " ?",
           c + d,
@@ -124,13 +132,79 @@
           c + " + " + d + " = " + (c + d) + " — pose l'addition, colonne par colonne !"
         ));
       } else if (type === "soustractions") {
-        var e = randInt(120, 950), f = randInt(15, e - 20);
+        var e = randInt(500, 9999), f = randInt(50, e - 50);
         qs.push(questionCalcul(
           "Combien font " + e + " − " + f + " ?",
           e - f,
           [e - f + 1, e - f - 1, e - f + 10, e - f - 10, e - f + 100, e - f - 100, e + f],
           e + " − " + f + " = " + (e - f) + " — n'oublie pas les retenues !"
         ));
+      } else if (type === "fractions") {
+        var denoms = [2, 3, 4, 5, 6, 8, 10, 12, 20];
+        var den = denoms[randInt(0, denoms.length - 1)];
+        var k = randInt(3, 15), q = den * k;
+        qs.push(questionCalcul(
+          "Combien font 1/" + den + " de " + q + " ?",
+          k,
+          [k + 1, k - 1, k + den, 2 * k, den, q],
+          "1/" + den + " de " + q + " = " + q + " ÷ " + den + " = " + k + " — partage " + q + " en " + den + " parts égales !"
+        ));
+      } else if (type === "monnaie") {
+        var euros = randInt(1, 9), centimes = [0, 10, 20, 25, 50, 75][randInt(0, 5)];
+        var prixCents = euros * 100 + centimes, nb = randInt(2, 6);
+        var total = prixCents * nb;
+        var fmt = function (c) { return (c / 100).toFixed(2).replace(".", ",") + " €"; };
+        qs.push(questionCalcul(
+          "Un objet coûte " + fmt(prixCents) + ". Combien coûtent " + nb + " objets ?",
+          fmt(total),
+          [fmt(total + 10), fmt(total - 10), fmt(total + 50), fmt(total - 50), fmt(euros * 100 * nb), fmt(prixCents * (nb + 1))],
+          "Prix total = " + fmt(prixCents) + " × " + nb + " = " + fmt(total) + " — pense aux centimes !"
+        ));
+      } else if (type === "problemes") {
+        var choixType = randInt(0, 2);
+        if (choixType === 0) {
+          var a1 = randInt(3, 9), b1 = randInt(4, 12);
+          qs.push(questionCalcul(
+            "Léa achète " + a1 + " paquets de " + b1 + " crayons. Combien de crayons en tout ?",
+            a1 * b1,
+            [a1 + b1, a1 * b1 + b1, a1 * b1 - b1, a1 * b1 + 1],
+            a1 + " × " + b1 + " = " + (a1 * b1) + " crayons."
+          ));
+        } else if (choixType === 1) {
+          var x = randInt(20, 200), y = randInt(5, x - 5);
+          qs.push(questionCalcul(
+            "Tom a " + x + " €. Il achète un livre à " + y + " €. Combien lui reste-t-il ?",
+            x - y,
+            [x + y, x - y + 5, x - y - 5, x - y + 1],
+            x + " − " + y + " = " + (x - y) + " € restants."
+          ));
+        } else {
+          var g = randInt(2, 8), parGroupe = randInt(3, 12), tot = g * parGroupe;
+          qs.push(questionCalcul(
+            g + " enfants se partagent " + tot + " bonbons équitablement. Combien chacun ?",
+            parGroupe,
+            [parGroupe + 1, parGroupe - 1, tot, g],
+            tot + " ÷ " + g + " = " + parGroupe + " bonbons par enfant."
+          ));
+        }
+      } else if (type === "proportionnalite") {
+        if (randInt(0, 1) === 0) {
+          var m2 = randInt(5, 40), f2 = [2, 3, 4, 5][randInt(0, 3)];
+          qs.push(questionCalcul(
+            "Un ruban mesure " + m2 + " cm. Un autre ruban mesure " + f2 + " fois plus long. Quelle est sa longueur ?",
+            f2 * m2 + " cm",
+            [(m2 + f2) + " cm", (f2 * m2 + m2) + " cm", m2 + " cm", (f2 * m2 - m2) + " cm"],
+            f2 + " fois plus long que " + m2 + " cm = " + m2 + " × " + f2 + " = " + (f2 * m2) + " cm."
+          ));
+        } else {
+          var p2 = randInt(2, 15), f3 = randInt(2, 6);
+          qs.push(questionCalcul(
+            "Un gâteau coûte " + p2 + " €. Combien coûtent " + f3 + " gâteaux ?",
+            (p2 * f3) + " €",
+            [(p2 + f3) + " €", (p2 * f3 + p2) + " €", p2 + " €", (p2 * f3 - 1) + " €"],
+            f3 + " fois plus de gâteaux = " + f3 + " fois plus cher : " + p2 + " × " + f3 + " = " + (p2 * f3) + " €."
+          ));
+        }
       }
     }
     return qs;
@@ -165,7 +239,14 @@
       plante: '<svg class="illustration" width="340" height="120" viewBox="0 0 340 120" role="img" aria-label="Cycle de vie d\'une plante"><ellipse cx="35" cy="95" rx="14" ry="9" fill="#a9713d"/><path d="M75 95 q0 -30 12 -40 q2 25 -12 40" fill="#2fbf71"/><path d="M120 95 v-45 M120 60 q-14 -6 -18 -20 M120 60 q14 -6 18 -20" stroke="#2fbf71" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="200" cy="45" r="16" fill="#ff8a5c"/><circle cx="200" cy="45" r="6" fill="#ffc93c"/><rect x="192" y="60" width="16" height="35" rx="6" fill="#2fbf71"/><ellipse cx="270" cy="80" rx="22" ry="15" fill="#e05b5b"/><circle cx="264" cy="78" r="3" fill="#7a2d2d"/><circle cx="276" cy="82" r="3" fill="#7a2d2d"/><text x="170" y="115" font-size="12" fill="#5b6b7c" text-anchor="middle">graine → plantule → fleur → fruit</text></svg>',
       eau: '<svg class="illustration" width="320" height="110" viewBox="0 0 320 110" role="img" aria-label="Les trois états de l\'eau"><circle cx="55" cy="55" r="30" fill="#bfe3ff"/><text x="55" y="60" font-size="13" font-weight="bold" text-anchor="middle" fill="#2d3a4a">GLACE</text><circle cx="160" cy="55" r="30" fill="#4f9dff"/><text x="160" y="60" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">EAU</text><circle cx="265" cy="55" r="30" fill="#d9c9f5"/><text x="265" y="60" font-size="13" font-weight="bold" text-anchor="middle" fill="#2d3a4a">VAPEUR</text><path d="M88 55 h38 M193 55 h38" stroke="#5b6b7c" stroke-width="3" marker-end="url(#fleche)"/><defs><marker id="fleche" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#5b6b7c"/></marker></defs></svg>',
       corps: '<svg class="illustration" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Corps humain"><circle cx="80" cy="30" r="18" fill="#ffd9b3"/><rect x="62" y="50" width="36" height="55" rx="14" fill="#4f7cff"/><rect x="40" y="55" width="14" height="42" rx="7" fill="#4f7cff"/><rect x="106" y="55" width="14" height="42" rx="7" fill="#4f7cff"/><rect x="62" y="105" width="14" height="40" rx="7" fill="#2d3a4a"/><rect x="84" y="105" width="14" height="40" rx="7" fill="#2d3a4a"/><path d="M80 66 c-6 -8 -16 -2 -10 6 l10 9 l10 -9 c6 -8 -4 -14 -10 -6z" fill="#e05b5b"/></svg>',
-      espace: '<svg class="illustration" width="300" height="130" viewBox="0 0 300 130" role="img" aria-label="Système solaire"><circle cx="150" cy="65" r="22" fill="#ffc93c"/><circle cx="70" cy="65" r="8" fill="#c9c2b8"/><circle cx="105" cy="65" r="10" fill="#e8a15c"/><circle cx="195" cy="65" r="11" fill="#4f9dff"/><circle cx="230" cy="65" r="9" fill="#e05b5b"/><circle cx="262" cy="65" r="13" fill="#d9a05c"/><ellipse cx="150" cy="65" rx="130" ry="45" fill="none" stroke="#c5d3e8" stroke-width="2" stroke-dasharray="6 6"/></svg>'
+      espace: '<svg class="illustration" width="300" height="130" viewBox="0 0 300 130" role="img" aria-label="Système solaire"><circle cx="150" cy="65" r="22" fill="#ffc93c"/><circle cx="70" cy="65" r="8" fill="#c9c2b8"/><circle cx="105" cy="65" r="10" fill="#e8a15c"/><circle cx="195" cy="65" r="11" fill="#4f9dff"/><circle cx="230" cy="65" r="9" fill="#e05b5b"/><circle cx="262" cy="65" r="13" fill="#d9a05c"/><ellipse cx="150" cy="65" rx="130" ry="45" fill="none" stroke="#c5d3e8" stroke-width="2" stroke-dasharray="6 6"/></svg>',
+      nombres: '<svg class="illustration" width="300" height="110" viewBox="0 0 300 110" role="img" aria-label="Tableau des classes : milliers et unités"><rect x="20" y="15" width="120" height="60" rx="10" fill="#e8efff"/><rect x="150" y="15" width="130" height="60" rx="10" fill="#e4f8ee"/><text x="80" y="40" font-size="14" font-weight="bold" text-anchor="middle" fill="#3a5fd9">MILLIERS</text><text x="215" y="40" font-size="14" font-weight="bold" text-anchor="middle" fill="#1d8a52">UNITÉS</text><text x="80" y="65" font-size="20" text-anchor="middle" fill="#2d3a4a">3 4 7</text><text x="215" y="65" font-size="20" text-anchor="middle" fill="#2d3a4a">5 8 2</text><text x="150" y="98" font-size="15" text-anchor="middle" fill="#5b6b7c">347 582</text></svg>',
+      fractions: '<svg class="illustration" width="200" height="130" viewBox="0 0 200 130" role="img" aria-label="Un quart d\'un cercle"><circle cx="100" cy="65" r="45" fill="#ffd9a8" stroke="#2d3a4a" stroke-width="3"/><line x1="100" y1="65" x2="100" y2="20" stroke="#2d3a4a" stroke-width="3"/><line x1="100" y1="65" x2="145" y2="65" stroke="#2d3a4a" stroke-width="3"/><line x1="100" y1="65" x2="100" y2="110" stroke="#2d3a4a" stroke-width="3"/><path d="M100 65 L100 20 A45 45 0 0 1 145 65 Z" fill="#ff8a5c"/><text x="100" y="127" font-size="14" text-anchor="middle" fill="#5b6b7c">1 part sur 4 = 1/4</text></svg>',
+      monnaie: '<svg class="illustration" width="240" height="110" viewBox="0 0 240 110" role="img" aria-label="Pièces en euros"><circle cx="60" cy="55" r="30" fill="#ffc93c" stroke="#d9a520" stroke-width="3"/><text x="60" y="63" font-size="24" font-weight="bold" text-anchor="middle" fill="#8a6410">2 €</text><circle cx="140" cy="55" r="24" fill="#e8c56a" stroke="#d9a520" stroke-width="3"/><text x="140" y="62" font-size="18" font-weight="bold" text-anchor="middle" fill="#8a6410">50 c</text><circle cx="200" cy="55" r="18" fill="#f0d68a" stroke="#d9a520" stroke-width="3"/><text x="200" y="61" font-size="14" font-weight="bold" text-anchor="middle" fill="#8a6410">10 c</text><text x="120" y="103" font-size="13" text-anchor="middle" fill="#5b6b7c">2,50 € = 2 € et 50 centimes</text></svg>',
+      solides: '<svg class="illustration" width="320" height="130" viewBox="0 0 320 130" role="img" aria-label="Cube et cylindre"><polygon points="40,40 90,25 140,40 90,55" fill="#b8ccff" stroke="#3a5fd9" stroke-width="2"/><line x1="40" y1="40" x2="40" y2="90" stroke="#3a5fd9" stroke-width="2"/><line x1="90" y1="55" x2="90" y2="105" stroke="#3a5fd9" stroke-width="2"/><line x1="140" y1="40" x2="140" y2="90" stroke="#3a5fd9" stroke-width="2"/><line x1="40" y1="90" x2="90" y2="105" stroke="#3a5fd9" stroke-width="2"/><line x1="90" y1="105" x2="140" y2="90" stroke="#3a5fd9" stroke-width="2"/><line x1="40" y1="40" x2="90" y2="25" stroke="#3a5fd9" stroke-width="2" stroke-dasharray="4 3"/><ellipse cx="230" cy="35" rx="35" ry="12" fill="#b8f5d8" stroke="#1d8a52" stroke-width="2"/><line x1="195" y1="35" x2="195" y2="95" stroke="#1d8a52" stroke-width="2"/><line x1="265" y1="35" x2="265" y2="95" stroke="#1d8a52" stroke-width="2"/><ellipse cx="230" cy="95" rx="35" ry="12" fill="#b8f5d8" stroke="#1d8a52" stroke-width="2"/><text x="90" y="125" font-size="13" text-anchor="middle" fill="#5b6b7c">cube</text><text x="230" y="125" font-size="13" text-anchor="middle" fill="#5b6b7c">cylindre</text></svg>',
+      proportionnalite: '<svg class="illustration" width="280" height="120" viewBox="0 0 280 120" role="img" aria-label="Proportionnalité : 1 fois puis 3 fois"><rect x="40" y="70" width="40" height="30" fill="#4f7cff"/><rect x="110" y="30" width="40" height="70" fill="#7aa5ff"/><rect x="180" y="30" width="40" height="70" fill="#7aa5ff"/><rect x="250" y="30" width="0" height="0" fill="none"/><text x="60" y="115" font-size="13" text-anchor="middle" fill="#5b6b7c">1 part</text><text x="160" y="115" font-size="13" text-anchor="middle" fill="#5b6b7c">3 parts = 3 fois plus</text><path d="M110 20 h110" stroke="#5b6b7c" stroke-width="2" marker-end="url(#fleche2)"/><defs><marker id="fleche2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#5b6b7c"/></marker></defs></svg>',
+      animaux: '<svg class="illustration" width="340" height="120" viewBox="0 0 340 120" role="img" aria-label="Cycle de vie d\'un animal : œuf, poussin, poule"><ellipse cx="45" cy="85" rx="20" ry="26" fill="#fff3d6" stroke="#b07d10" stroke-width="2"/><circle cx="120" cy="88" r="16" fill="#ffc93c"/><polygon points="136,84 146,88 136,92" fill="#ff8a5c"/><circle cx="126" cy="84" r="2" fill="#2d3a4a"/><path d="M230 95 v-30 M230 75 q-12 -4 -16 -16 M230 75 q12 -4 16 -16" stroke="#e05b5b" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="230" cy="38" r="12" fill="#e05b5b"/><ellipse cx="230" cy="95" rx="16" ry="10" fill="#e05b5b"/><text x="170" y="115" font-size="12" text-anchor="middle" fill="#5b6b7c">œuf → poussin → poule</text></svg>',
+      present: '<svg class="illustration" width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Horloge : le temps qui passe"><circle cx="70" cy="70" r="55" fill="#ffffff" stroke="#4f7cff" stroke-width="6"/><line x1="70" y1="70" x2="70" y2="38" stroke="#2d3a4a" stroke-width="5" stroke-linecap="round"/><line x1="70" y1="70" x2="95" y2="80" stroke="#ff8a5c" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="70" r="5" fill="#2d3a4a"/><text x="70" y="135" font-size="12" text-anchor="middle" fill="#5b6b7c">présent · imparfait · futur · passé composé</text></svg>'
     };
     return svgs[cle] || "";
   }

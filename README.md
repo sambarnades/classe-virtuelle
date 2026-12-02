@@ -1,26 +1,37 @@
 # 🌟 Ma Classe Virtuelle — CE2 · CM1
 
 Application web **réactive** (responsive, utilisable sur ordinateur, tablette et téléphone)
-conçue pour des élèves de **CE2-CM1** (moins de 12 ans). Elle propose des **leçons textuelles
-illustrées** et des **quiz interactifs** organisés sous forme de **cartes par discipline** :
+conçue pour des élèves de **CE2-CM1** (moins de 12 ans). Les contenus sont **alignés sur les
+programmes officiels de l'Éducation nationale** (cycles 2 et 3).
 
-- 🧮 **Mathématiques** — tables de multiplication, additions/soustractions, géométrie, mesures
-- 📚 **Français** — accord sujet-verbe, nature des mots, présent de l'indicatif, synonymes
-- 🔬 **Sciences** — cycle de vie des plantes, états de l'eau, corps humain, système solaire
+## Organisation en cartes
+
+- 🧮 **Mathématiques** (22 activités) — grands nombres jusqu'à 999 999 et divisibilité (2, 5, 10),
+  tables et calcul mental, multiplications/additions/soustractions posées, problèmes du quotidien,
+  fractions (dénominateurs ≤ 20, fraction d'une quantité), nombres décimaux et monnaie,
+  géométrie plane (figures usuelles, parallèles, perpendiculaires, symétrie axiale), solides,
+  grandeurs et mesures (dont lecture de l'heure et durées), proportionnalité, données et probabilités
+- 📚 **Français** (12 activités) — la phrase simple (sujet, verbe, COD, attribut, compléments,
+  types de phrases), classes de mots, accord dans le groupe nominal, accord sujet-verbe et
+  participe passé avec être, conjugaison (présent, imparfait, futur, passé composé),
+  synonymes/antonymes/familles de mots
+- 🔬 **Sciences** (12 activités) — reproduction et développement des animaux (ovipares/vivipares),
+  cycle de vie des plantes à fleurs, matière (états de l'eau, mélanges, séparation), la Terre active
+  (volcans, séismes, plaques), écosystèmes et réseaux alimentaires, corps humain, mouvements/lumière/son,
+  objets techniques et initiation à la programmation, système solaire
 
 ## Fonctionnalités
 
-- Cartes de disciplines puis cartes d'activités (📖 leçon ou ✏️ quiz)
-- Quiz avec feedback immédiat, explications et **messages bienveillants et motivants**
-- Questions de calcul générées aléatoirement (10 questions à chaque essai)
-- Système d'étoiles ⭐ (1 à 3 par activité) sauvegardé localement (`localStorage`)
-- Aucune donnée envoyée sur Internet : tout fonctionne hors ligne, aucune compte requis
-- Design adapté aux enfants : gros boutons tactiles, couleurs douces, illustrations SVG intégrées
+- Leçons textuelles illustrées (SVG intégrées, aucune ressource externe) avec points clés à retenir
+- Quiz interactifs : feedback immédiat bienveillant avec explication, questions de calcul
+  générées aléatoirement à chaque essai (8 générateurs)
+- Système d'étoiles ⭐ (1 à 3 par activité), sauvegardé en `localStorage` — aucune donnée
+  envoyée sur Internet, aucun compte requis, fonctionne hors ligne
+- Design adapté aux enfants : gros boutons tactiles, couleurs douces, ton toujours motivant
 
 ## Lancer l'application
 
-Aucune installation nécessaire : ouvrir `index.html` dans un navigateur,
-ou servir le dossier statiquement, par exemple :
+Ouvrir `index.html` dans un navigateur, ou servir le dossier :
 
 ```bash
 python3 -m http.server 8000
@@ -33,12 +44,13 @@ python3 -m http.server 8000
 classe-virtuelle/
 ├── index.html      # page unique
 ├── styles.css      # design responsive et bienveillant
-├── content.js      # tous les contenus pédagogiques (à compléter par l'enseignant)
-└── app.js          # moteur : navigation, quiz, progression
+├── content.js      # tous les contenus pédagogiques (alignés programmes officiels cycles 2 et 3)
+└── app.js          # moteur : navigation, quiz, générateurs, progression
 ```
 
 ## Ajouter des contenus
 
-Tout se passe dans `content.js` : chaque discipline possède une liste `activites`.
-Une activité est soit une **leçon** (`type: "lecon"` avec `intro`, `sections`, `pointsCles`),
-soit un **quiz** (`type: "quiz"` avec `questions` ou un `generateur` : `tables`, `additions`, `soustractions`).
+Tout se passe dans `content.js` : chaque discipline possède une liste `activites`. Une activité
+est une **leçon** (`type: "lecon"` avec `intro`, `sections`, `pointsCles`) ou un **quiz**
+(`type: "quiz"` avec `questions` ou un `generateur` : `tables`, `multiplications`, `additions`,
+`soustractions`, `problemes`, `fractions`, `monnaie`, `proportionnalite`).
